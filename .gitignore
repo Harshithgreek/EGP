@@ -1,0 +1,67 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python (AI Service)
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Java / Maven (Backend)
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+*.class
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js (Frontend)
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
+
+# Runtime data (generated locally, never commit)
+ai-service/chroma_db/
+backend/uploads/
+uploads/
+
+# OS & Editors
+.DS_Store
+*.pem
+.vscode/
+.idea/
+*.iws
+*.iml
+*.ipr
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/

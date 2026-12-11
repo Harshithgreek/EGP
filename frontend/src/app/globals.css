@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Markdown prose styles for AI responses */
+.prose-nexora {
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+.prose-nexora h1, .prose-nexora h2, .prose-nexora h3 {
+  color: #f1f5f9;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+.prose-nexora p { margin-bottom: 0.75em; }
+.prose-nexora ul, .prose-nexora ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+.prose-nexora li { margin-bottom: 0.25em; }
+.prose-nexora code {
+  background: #1e293b;
+  color: #7dd3fc;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: var(--font-geist-mono), monospace;
+}
+.prose-nexora pre {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+.prose-nexora pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+}
+.prose-nexora blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 1em;
+  color: #94a3b8;
+  margin: 0 0 0.75em;
+}
+.prose-nexora strong { color: #f1f5f9; }
+.prose-nexora a { color: #60a5fa; text-decoration: underline; }
+.prose-nexora hr { border-color: #1e293b; margin: 1em 0; }
+
+/* Animate in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Typing indicator */
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40%            { opacity: 1; }
+}
+.typing-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  animation: blink 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }

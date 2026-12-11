@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: nexora-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/nexora?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvck5leG9yYUFJUGxhdGZvcm0yMDI2}
+  expiration-ms: 86400000  # 24 hours
+
+ai:
+  service:
+    url: ${AI_SERVICE_URL:http://localhost:8000}
+
+# Upload directory
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
